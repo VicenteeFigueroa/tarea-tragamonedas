@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package cl.ucn.disc.ads.tragamonedas {
+  class TheMain {
+    - {static} IN : Scanner
+    + {static} main(args: String[]) : void
+  }
+}
+
+package cl.ucn.disc.ads.tragamonedas.services {
+  interface Tragamonedas {
+    + realizarApuesta(apuesta: int) : int
+    + getRuedasValues() : List<Character>
+    + getSaldo() : int
+  }
+
+  class TragamonedasImpl {
+    - saldo : int
+    - NUMERO_RUEDAS : int
+    + TragamonedasImpl(saldo: int)
+    + realizarApuesta(apuesta: int) : int
+    + getRuedasValues() : List<Character>
+    + getSaldo() : int
+    - girarRuedas() : void
+    - getPremio(apuesta: int) : int
+    - isValorRuedasIgualesDistintoDeCero() : boolean
+  }
+}
+
+package cl.ucn.disc.ads.tragamonedas.model {
+  class Rueda {
+    - {static} RANDOM : Random
+    - {static} MAX_VALUE : int
+    - valor : int
+    + Rueda()
+    + girarAlAzar() : void
+    + getValor() : int
+    + getChar() : char
+  }
+}
+
+TheMain ..> Tragamonedas : uses
+TheMain ..> TragamonedasImpl : creates
+TragamonedasImpl ..|> Tragamonedas
+TragamonedasImpl *--> "3" Rueda : - ruedas
+
+@enduml
