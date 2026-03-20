@@ -1,55 +1,56 @@
 @startuml
-skinparam classAttributeIconSize 0
 
 package cl.ucn.disc.ads.tragamonedas {
+
+  package model {
+    class Box <<domain>> {
+      - NUMERO_RUEDAS : int
+      - ruedas: List<Rueda>
+      + Box()
+      + realizarApuesta(valorApuesta: int) : int
+      - girarRuedas() : void
+      - getPremio(apuesta: int) : int
+      - isValorRuedasIgualesDistintoDeCero() : boolean
+      + getRuedasValues() : List<Character>
+    }
+
+    class Rueda <<domain>> {
+      - RANDOM : Random
+      - MAX_VALUE : int
+      - valor : int
+      + Rueda()
+      + girarAlAzar() : void
+      + getValor() : int
+      + getChar() : char
+    }
+  }
+
+  package services {
+    class TragamonedasImpl {
+      - box: Box
+      - saldo : int
+      + TragamonedasImpl(saldo: int)
+      + realizarApuesta(apuesta: int) : int
+      + getRuedasValues() : List<Character>
+      + getSaldo() : int
+    }
+
+    interface Tragamonedas {
+      + realizarApuesta(apuesta: int): int
+      + getRuedasValues(): List<Character>
+      + getSaldo(): int
+    }
+  }
+
   class TheMain {
-    - {static} IN : Scanner
-    + {static} main(args: String[]) : void
+    - IN : Scanner
+    + main(args: String[]) : void
   }
 }
 
-package cl.ucn.disc.ads.tragamonedas.services {
-  interface Tragamonedas {
-    + realizarApuesta(apuesta: int) : int
-    + getRuedasValues() : List<Character>
-    + getSaldo() : int
-  }
-
-  class TragamonedasImpl {
-    - saldo : int
-    + TragamonedasImpl(saldo: int)
-    + realizarApuesta(apuesta: int) : int
-    + getRuedasValues() : List<Character>
-    + getSaldo() : int
-  }
-}
-
-package cl.ucn.disc.ads.tragamonedas.model {
-  class Box {
-    - NUMERO_RUEDAS : int
-    + Box()
-    + realizarApuesta(valorApuesta: int) : int
-    - girarRuedas() : void
-    - getPremio(apuesta: int) : int
-    - isValorRuedasIgualesDistintoDeCero() : boolean
-    + getRuedasValues() : List<Character>
-  }
-
-  class Rueda {
-    - {static} RANDOM : Random
-    - {static} MAX_VALUE : int
-    - valor : int
-    + Rueda()
-    + girarAlAzar() : void
-    + getValor() : int
-    + getChar() : char
-  }
-}
-
-TheMain ..> Tragamonedas : uses
-TheMain ..> TragamonedasImpl : creates
-TragamonedasImpl ..|> Tragamonedas
-TragamonedasImpl *--> "1" Box : - box
-Box *--> "3" Rueda : - ruedas
+TheMain -up-> TragamonedasImpl : uses
+TragamonedasImpl .right.|> Tragamonedas : <<implements>>
+TragamonedasImpl -up-> "1" Box : - box
+Box *-right-> "3" Rueda :  - ruedas
 
 @enduml
